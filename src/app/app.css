@@ -1,0 +1,30 @@
+/* Toasts container */
+.toasts-container {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 4000;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 200px;
+  max-width: 360px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.12);
+  border-left: 6px solid transparent;
+  color: #0f172a;
+}
+
+.toast-success { border-left-color: #10b981; }
+.toast-error { border-left-color: #ef4444; }
+
+.toast-message { flex: 1; font-weight: 600; }
+.toast-close { background: transparent; border: none; cursor: pointer; font-size: 0.9rem; color: #475569; }

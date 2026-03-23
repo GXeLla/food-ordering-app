@@ -1,0 +1,50 @@
+section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-image: url("https://www.expique.com/wp-content/uploads/2021/02/Thai-food-2.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+.div {
+  text-align: center;
+  background: #ffffff;
+  padding: 60px 50px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  max-width: 400px;
+  width: 100%;
+  background-color: #d7e932;
+}
+
+.div h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.div p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.div button {
+  background: black;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.div button:hover {
+  background: #e85a24;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,59 @@
+<div class="cards">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h2 class="text-center mb-4">ავტორიზაცია</h2>
+      <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
+        <div class="mb-3">
+          <label class="form-label">ელფოსტა</label>
+          <input
+            type="email"
+            name="email"
+            [ngModel]="loginData().email"
+            (ngModelChange)="updateEmail($event)"
+            required
+            email
+            class="form-control"
+            placeholder="მაგ: user@example.com"
+            #email="ngModel"
+          />
+          <div *ngIf="email.invalid && (email.dirty || email.touched)" class="text-danger small mt-1">
+            შეიყვანეთ ვალიდური ელფოსტა
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">პაროლი</label>
+          <input
+            type="password"
+            name="password"
+            [ngModel]="loginData().password"
+            (ngModelChange)="updatePassword($event)"
+            required
+            minlength="8"
+            class="form-control"
+            placeholder="********"
+            #password="ngModel"
+          />
+          <div *ngIf="password.invalid && (password.dirty || password.touched)" class="text-danger small mt-1">
+            პაროლი უნდა იყოს მინიმუმ 8 სიმბოლო
+          </div>
+        </div>
+
+        <div *ngIf="authService.errorMessage()" class="alert alert-danger py-2">
+          {{ authService.errorMessage() }}
+        </div>
+
+        <div class="d-grid mt-4">
+          <button type="submit" class="btn btn-primary" [disabled]="loginForm.invalid || authService.isLoading()">
+            <span *ngIf="authService.isLoading()" class="spinner-border spinner-border-sm me-2"></span>
+            {{ authService.isLoading() ? 'მოწმდება...' : 'შესვლა' }}
+          </button>
+        </div>
+
+        <div class="text-center mt-3">
+          <a routerLink="/register" class="text-decoration-none">არ გაქვთ ანგარიში? დარეგისტრირდით</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

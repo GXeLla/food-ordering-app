@@ -1,0 +1,17 @@
+<header>
+  <app-header></app-header>
+</header>
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Toasts container -->
+<div class="toasts-container">
+  <div *ngFor="let t of toastService.toasts()" class="toast" [class.toast-success]="t.type === 'success'" [class.toast-error]="t.type === 'error'">
+    <div class="toast-message">{{ t.message }}</div>
+    <button class="toast-close" (click)="toastService.remove(t.id)">✕</button>
+  </div>
+</div>
+<footer>
+  <app-footer></app-footer>
+</footer>

@@ -1,0 +1,189 @@
+<div class="cart-wrapper">
+  <div class="cart-header">
+    <h1>🛒 Your Shopping Cart</h1>
+  </div>
+
+  <div class="cart-summary">
+    <div class="summary-card">
+      <div class="summary-item">
+        <span class="summary-label">Total Items</span>
+        <span class="summary-value">{{ apiService.totalItems() }}</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-item">
+        <span class="summary-label">Total Price</span>
+        <span class="summary-price">{{ apiService.totalPrice() | currency: '$' }}</span>
+      </div>
+
+      <div class="d-grid mt-3">
+        <button
+          class="btn btn-success"
+          (click)="openPayment()"
+          [disabled]="apiService.cartItems().length === 0 || apiService.loading()"
+        >
+          <span *ngIf="apiService.loading()" class="spinner-border spinner-border-sm me-2"></span>
+          Buy Now
+        </button>
+      </div>
+
+      <!-- Payment modal -->
+      <div class="payment-modal" *ngIf="paymentModalOpen()">
+        <div class="payment-backdrop" (click)="closePayment()"></div>
+        <div class="payment-panel">
+          <div class="payment-head d-flex align-items-center justify-content-between">
+            <div class="head-left d-flex align-items-center">
+              <div class="card-icon">💳</div>
+              <div>
+                <h5 class="mb-0">Secure payment</h5>
+                <small class="text-muted">Complete your purchase securely</small>
+              </div>
+            </div>
+            <button class="close-x" (click)="closePayment()" aria-label="Close">✕</button>
+          </div>
+
+          <div class="payment-body mt-3">
+            <div *ngIf="paymentError()" class="alert alert-danger">{{ paymentError() }}</div>
+
+            <div class="mb-3">
+              <label class="form-label">Card Number</label>
+              <div class="input-with-icon">
+                <input
+                  type="text"
+                  class="form-control card-input"
+                  [value]="paymentCardNumber()"
+                  (input)="paymentCardNumber.set($any($event.target).value)"
+                  placeholder="1234 5678 9012 3456"
+                />
+                <div class="brand-placeholder">VISA</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Cardholder Name</label>
+              <input
+                type="text"
+                class="form-control"
+                [value]="paymentName()"
+                (input)="paymentName.set($any($event.target).value)"
+                placeholder="Full name"
+              />
+            </div>
+
+            <div class="d-flex gap-2">
+              <div class="mb-3 flex-fill">
+                <label class="form-label">Expiry (MM/YY)</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [value]="paymentExpiry()"
+                  (input)="paymentExpiry.set($any($event.target).value)"
+                  placeholder="MM/YY"
+                />
+              </div>
+              <div class="mb-3" style="width: 140px">
+                <label class="form-label">CVV</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [value]="paymentCvv()"
+                  (input)="paymentCvv.set($any($event.target).value)"
+                  placeholder="123"
+                />
+              </div>
+            </div>
+
+            <div class="order-summary mt-2 p-3 rounded bg-light border">
+              <div class="d-flex justify-content-between">
+                <div class="text-muted">Items</div>
+                <div>{{ apiService.totalItems() }}</div>
+              </div>
+              <div class="d-flex justify-content-between fw-bold mt-1">
+                <div>Total</div>
+                <div>{{ apiService.totalPrice() | currency: '$' }}</div>
+              </div>
+            </div>
+
+            <div class="mt-4 d-flex justify-content-end gap-2">
+              <button class="btn btn-outline-secondary" (click)="closePayment()">Cancel</button>
+              <button
+                class="btn btn-confirm"
+                (click)="submitPayment()"
+                [disabled]="apiService.loading()"
+              >
+                <span
+                  *ngIf="apiService.loading()"
+                  class="spinner-border spinner-border-sm me-2"
+                ></span>
+                Confirm Purchase
+              </button>
+            </div>
+            <!-- Payment hints at the bottom -->
+            <div class="payment-hint mt-3 p-2 rounded bg-light border">
+              <strong>Example values for testing:</strong>
+              <pre style="margin: 0; font-family: monospace">
+              Card Number: 4111 1111 1111 1111
+              Cardholder Name: John Doe
+              Expiry: 12/26
+              CVV: 123
+              </pre>
+            </div>
+            <p class="small text-muted mt-3">
+              We use secure encryption. No card details are stored on our servers.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="items-container">
+    <h2 class="items-title">Cart Items</h2>
+
+    @if (apiService.loading()) {
+      <div class="empty-state">
+        <p class="loading-text">⏳ Loading your cart...</p>
+      </div>
+    } @else {
+      @if (apiService.cartItems().length === 0) {
+        <div class="empty-state">
+          <p class="empty-icon">🛍️</p>
+          <p class="empty-text">Your cart is empty</p>
+          <p class="empty-subtext">Add some delicious products to get started!</p>
+        </div>
+      } @else {
+        <div class="items-list">
+          @for (item of apiService.cartItems(); track item.id) {
+            <div class="cart-item">
+              <div class="item-info">
+                <h5 class="item-name">{{ item.name | titlecase }}</h5>
+                <p class="item-price">{{ item.price | currency: '$' }}</p>
+              </div>
+              <div class="item-controls">
+                <div class="quantity-control">
+                  <button
+                    class="qty-btn"
+                    (click)="onDecreaseQTY(item.id)"
+                    title="Decrease quantity"
+                  >
+                    −
+                  </button>
+                  <span class="qty-display">{{ item.quantity }}</span>
+                  <button
+                    class="qty-btn"
+                    (click)="onIncreaseQTY(item.id)"
+                    title="Increase quantity"
+                  >
+                    +
+                  </button>
+                </div>
+                <button class="remove-btn" (click)="onRemoveItem(item.id)" title="Remove from cart">
+                  🗑️ Remove
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+  </div>
+</div>

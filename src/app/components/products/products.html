@@ -1,0 +1,60 @@
+<h1 class="text-center my-4">Restaurant Menu</h1>
+
+<div class="main-wrapper">
+  <aside class="sidebar">
+    <h4>Filters</h4>
+
+    <div class="mb-3">
+      <label>Search:</label>
+      <input type="text" (input)="handleSearch($event)" class="form-control" placeholder="Food name...">
+    </div>
+
+    <div class="mb-3">
+      <label>Max Price: <b>${{selectedPrice()}}</b></label>
+      <input type="range" min="0" max="250" [value]="selectedPrice()" (input)="handlePrice($event)" class="w-100">
+    </div>
+
+    <div class="mb-3">
+      <label>Type:</label>
+      <select (change)="handleSpice($event)" class="form-select">
+        <option value="all">All Styles</option>
+        <option value="spicy"> Spicy</option>
+        <option value="mild">Non-Spicy</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>Category:</label>
+      <select (change)="handleCategory($event)" class="form-select">
+        <option value="all">All Categories</option>
+        <option value="1">Soups</option>
+        <option value="2">Main Dishes</option>
+        <option value="3">Desserts</option>
+      </select>
+    </div>
+  </aside>
+
+  <div class="container">
+    @if (apiService.loading()) {
+      <h2 class="text-warning">Loading...</h2>
+    } @else {
+      <div class="products-grid">
+        @for (product of filteredProducts(); track product.id) {
+          <div class="card">
+            <img [src]="product.image" class="card-img-top" alt="...">
+            <div class="card-body">
+              <h5 class="card-title">{{product.name}}</h5>
+              <p class="card-text">Price: ${{product.price}}</p>
+              @if(product.spiciness > 0) { <span class="badge bg-danger">🌶️ Spicy</span> }
+              <button class="btn btn-success w-100 mt-2" (click)="apiService.addToCart(product)">
+                Add To Cart
+              </button>
+            </div>
+          </div>
+        } @empty {
+          <div class="alert alert-info w-100">No dishes match your filters.</div>
+        }
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<nav class="nav-menu">
+<div class="logo" (click)="goHome()">Best in Thai</div>
+  <div class="nav-link" [class.show]="menuOpen()">
+    <a routerLink="/" (click)="closeMenu()">Home</a>
+    <a routerLink="/products" (click)="closeMenu()">Products</a>
+    <a routerLink="/cart" (click)="closeMenu()">Cart</a>
+    <a *ngIf="!authService.isLoggedIn()" routerLink="/login" (click)="closeMenu()">Login</a>
+    <a *ngIf="authService.isLoggedIn()" (click)="logout()">Logout</a>
+  </div>
+  <div class="burger" (click)="toggleMenu()">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</nav>
